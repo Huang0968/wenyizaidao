@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>诗巾工坊 · 纹以载道</title>
+  <meta name="description" content="从白裤瑶田野实拍的纹样出发，生成一条有出处、可署名的方巾。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316323f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='serif' fill='%23ede6d3'%3E纹%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="scarf.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> 纹以载道</a>
+    <div class="topbar-mid">
+      <span class="topbar-title">诗巾工坊</span>
+      <span class="topbar-sub">一条可以戴的纹样</span>
+    </div>
+    <span class="topbar-note">纹样取自南丹田野实拍 · 2026.07</span>
+  </header>
+
+  <main class="workbench">
+    <aside class="rail rail-left">
+      <div class="rail-head"><span>01</span><h2>选纹样</h2></div>
+      <div class="motif-list" id="motifList"></div>
+      <p class="rail-note">A 类纹样只展示、不进入商品。B 类需社区授权，此处锁定。</p>
+
+      <div class="rail-head rail-head-gap"><span>04</span><h2>规格</h2></div>
+      <div class="size-row" id="sizeRow"></div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-bar">
+        <span id="stageCode">BYK-ST-0001</span>
+        <button id="sourceBtn" type="button">看来源影像 <span aria-hidden="true">↗</span></button>
+      </div>
+
+      <div class="scarf-wrap">
+        <div class="scarf-shadow" aria-hidden="true"></div>
+        <svg id="scarfSvg" viewBox="0 0 900 900" role="img" aria-labelledby="scarfTitle scarfDesc">
+          <title id="scarfTitle">方巾预览</title>
+          <desc id="scarfDesc">当前纹样、配色与构图的方巾数字预览。</desc>
+        </svg>
+      </div>
+
+      <div class="stage-foot">
+        <span id="stageName">太阳纹 · 靛青 · 中心构图</span>
+        <span class="stage-dims">90 × 90 cm · 数码印花</span>
+      </div>
+    </section>
+
+    <aside class="rail rail-right">
+      <div class="rail-head"><span>02</span><h2>选配色</h2></div>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <p class="rail-note">这一条是数码印花，配色不受染缸限制。靛蓝原件仍在工坊里做，两者不是替代关系。</p>
+
+      <div class="rail-head"><span>03</span><h2>选构图</h2></div>
+      <div class="layout-row" id="layoutRow"></div>
+
+      <div class="spec-card">
+        <div><span>面料</span><strong>6A 桑蚕丝 斜纹</strong></div>
+        <div><span>克重</span><strong>12 姆米</strong></div>
+        <div><span>工艺</span><strong>数码印花 · 手工卷边</strong></div>
+        <div><span>单件成本</span><strong id="costVal">¥118</strong></div>
+        <div><span>文化使用费 8%</span><strong id="feeVal">¥26.2</strong></div>
+        <div class="spec-total"><span>建议零售</span><strong id="priceVal">¥328</strong></div>
+      </div>
+
+      <button class="btn-primary" id="saveBtn" type="button">生成方案卡</button>
+      <p class="rail-note rail-fine">成本按面料门幅、印花费、卷边手工与打样摊销测算，为原型口径，不构成报价。</p>
+    </aside>
+  </main>
+
+  <section class="provenance" aria-label="田野来源影像">
+    <div class="prov-head">
+      <span>田野来源</span>
+      <p>14 张实拍 · 南丹里湖瑶族乡 · 2026 年 7 月。点开可以看原图。</p>
+    </div>
+    <div class="prov-strip" id="provStrip"></div>
+  </section>
+
+  <dialog class="modal modal-photo" id="sourceModal" aria-labelledby="sourceTitle">
+    <div class="modal-body">
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+      <div class="photo-frame"><img id="sourceImg" alt=""></div>
+      <div class="photo-meta">
+        <span class="modal-kicker" id="sourceKicker">来源</span>
+        <h2 id="sourceTitle">纹样来源</h2>
+        <p id="sourceText"></p>
+        <p class="photo-disclaimer">影像是田野记录，不是产品图。纹样据此重绘为矢量线稿，接入原图后可替换。</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-scheme" id="schemeModal" aria-labelledby="schemeTitle">
+    <div class="modal-body">
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+      <span class="modal-kicker" id="schemeCode">BYK-ST-0001</span>
+      <h2 id="schemeTitle">太阳纹方巾 · 靛青</h2>
+      <dl class="scheme-grid">
+        <div><dt>纹样</dt><dd id="schemeMotif">太阳纹</dd></div>
+        <div><dt>来源</dt><dd id="schemeSource">南丹里湖 · 背扇实拍</dd></div>
+        <div><dt>构图</dt><dd id="schemeLayout">中心式</dd></div>
+        <div><dt>规格</dt><dd id="schemeSize">90 × 90 cm</dd></div>
+        <div><dt>材质</dt><dd>6A 桑蚕丝 · 12 姆米</dd></div>
+        <div><dt>工艺</dt><dd>数码印花 · 手工卷边</dd></div>
+      </dl>
+      <div class="scheme-price">
+        <div><span>建议零售</span><strong id="schemePrice">¥328</strong></div>
+        <div><span>文化使用费 8%</span><strong id="schemeFee">¥26.2</strong></div>
+      </div>
+      <p class="scheme-note">文化署名：白裤瑶粘膏染 · 广西南丹里湖。该方案为学术作品交互原型，不构成真实订单。</p>
+      <div class="scheme-actions">
+        <button class="btn-primary" id="copyScheme" type="button">复制方案说明</button>
+        <button class="btn-ghost" type="button" data-close>继续调整</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="scarf.js"></script>
+</body>
+</html>

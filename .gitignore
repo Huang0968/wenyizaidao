@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# dependencies and build output
+node_modules/
+dist/
+
+# local logs and temporary files
+*.log
+*.tmp
