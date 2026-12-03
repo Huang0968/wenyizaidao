@@ -562,12 +562,14 @@
       code: `BYK · ${carrier.code}`,
       name: `${motif.name}${carrier.name}`,
       spec: `${motif.grade.split(" ")[0]} / ${dye.short} / 单元 ${unitCm} cm / ${carrier.fabric}`,
+      cost: "¥" + calc.cost.toFixed(0),
       price: "¥" + calc.retail,
       fee: "¥" + calc.fee.toFixed(1)
     };
     $("#schemeCode").textContent = lastScheme.code;
     $("#schemeName").textContent = lastScheme.name;
     $("#schemeSpec").textContent = lastScheme.spec;
+    $("#schemeCost").textContent = lastScheme.cost;
     $("#schemePrice").textContent = lastScheme.price;
     $("#schemeFee").textContent = lastScheme.fee;
     openDialog(schemeModal);
@@ -581,7 +583,8 @@
       `产品：${lastScheme.name}`,
       `规格：${lastScheme.spec}`,
       "文化署名：白裤瑶粘膏染 · 广西南丹里湖",
-      `预计制作价：${lastScheme.price}`,
+      `打样成本：${lastScheme.cost}`,
+      `建议零售：${lastScheme.price}`,
       `其中文化使用费：${lastScheme.fee}`,
       "说明：该方案为学术作品交互原型，不构成真实订单。"
     ].join("\n");

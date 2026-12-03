@@ -3,8 +3,8 @@
   --paper-deep: #eae0cf;
   --paper-light: #fbf8f0;
   --ink: #19262b;
-  --ink-soft: #56605f;
-  --ink-faint: #857f73;
+  --ink-soft: #4b5554;
+  --ink-faint: #6e695e;
   --indigo: #1d3548;
   --indigo-deep: #122734;
   --madder: #9d4937;
@@ -295,7 +295,7 @@ main {
 }
 
 .section-pad {
-  padding: clamp(88px, 11vw, 156px) var(--pad);
+  padding: clamp(62px, 6.8vw, 104px) var(--pad);
 }
 
 .section-head {
@@ -1099,8 +1099,8 @@ main {
 
 .field-help {
   margin-top: 12px;
-  color: rgba(244, 239, 228, 0.42);
-  font-size: 10px;
+  color: rgba(244, 239, 228, 0.64);
+  font-size: 11px;
   line-height: 1.7;
 }
 
@@ -1518,7 +1518,7 @@ main {
 .preview-disclaimer {
   margin-top: 14px !important;
   color: var(--ink-faint) !important;
-  font-size: 9px !important;
+  font-size: 10px !important;
 }
 
 /* Rights */
@@ -1575,7 +1575,7 @@ main {
   padding-bottom: 12px;
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.06em;
 }
 
@@ -1602,7 +1602,7 @@ main {
 }
 
 .rights-row > span {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .rights-row > span:nth-child(2) {
@@ -1627,7 +1627,7 @@ main {
 
 .flow-label span {
   color: var(--ink-faint);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .flow-label strong {
@@ -1658,7 +1658,7 @@ main {
   display: block;
   color: var(--madder);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .flow-step strong {
@@ -1671,8 +1671,8 @@ main {
 
 .flow-step small {
   color: var(--ink-soft);
-  font-size: 10px;
-  line-height: 1.65;
+  font-size: 11.5px;
+  line-height: 1.62;
 }
 
 .quote {
@@ -1693,7 +1693,7 @@ main {
   margin-top: 20px;
   color: var(--ink-faint);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   font-style: normal;
   letter-spacing: 0.06em;
 }
@@ -2168,12 +2168,14 @@ main {
 }
 
 .scheme-money {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
   color: var(--ink-soft);
-  font-size: 9px;
+  font-size: 10.5px;
 }
 
 .scheme-money strong {
@@ -2317,7 +2319,7 @@ main {
 .impact-tag {
   color: var(--madder);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.14em;
 }
 
@@ -2332,15 +2334,15 @@ main {
 .impact-card p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11.5px;
-  line-height: 1.85;
+  font-size: 12.5px;
+  line-height: 1.8;
 }
 
 .impact-foot {
   margin-top: auto;
   padding-top: 12px;
   color: var(--ink-faint);
-  font-size: 9.5px;
+  font-size: 10.5px;
   line-height: 1.6;
 }
 
@@ -2353,7 +2355,7 @@ main {
 .impact-note {
   margin-top: 22px;
   color: var(--ink-faint);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.8;
 }
 
