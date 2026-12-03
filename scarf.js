@@ -5,6 +5,8 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   /* ---------- 田野影像 ---------- */
+  /* 每张图有两档 WebP：640w 缩略图用于影像条，1600w 用于点开看大图。
+     原 JPEG 保留为 <picture> 的兜底源，正常浏览器不会下载。 */
   const photos = [
     { slug: "workshop-sign", label: "蓝靛蜡染坊", note: "南丹县瑶寨原生态蓝靛蜡染坊门前的实践记录。工坊仍在用木桶发酵、露天晾晒。" },
     { slug: "back-strap", label: "背扇 · 扇形纹样", note: "晾在竹竿上的背扇，展开呈半圆扇形。同心弧加放射分割，是背扇最典型的组织方式。" },
@@ -21,6 +23,15 @@
     { slug: "weave-embroidery", label: "织与绣", note: "织布机旁的老人，膝上是正在做的纹样布。" },
     { slug: "gallery", label: "展厅", note: "研学与展陈空间。纹样在这里被讲解，也被重新组织。" }
   ];
+
+  /* 缩略图实际像素，用于写死宽高比，避免图片加载时页面跳动 */
+  const photoSizes = {
+    "workshop-sign": [640, 480], "back-strap": [640, 480], "dress-display-02": [640, 853],
+    "dress-display-01": [640, 480], "wax-painting-square": [640, 854], "wax-painting-table": [640, 854],
+    "indigo-paste": [640, 480], "dye-vat-01": [640, 480], "dye-vat-02": [640, 480],
+    "dye-dip": [640, 480], "cloth-dry": [640, 480], "cloth-sun": [640, 853],
+    "weave-embroidery": [640, 854], "gallery": [640, 480]
+  };
 
   /* ---------- 纹样 ---------- */
   const motifs = {
@@ -416,11 +427,17 @@
 
   function buildProv() {
     const strip = $("#provStrip");
-    strip.innerHTML = photos.map(ph => `
+    strip.innerHTML = photos.map(ph => {
+      const [w, h] = photoSizes[ph.slug] || [640, 480];
+      return `
       <button class="prov-item" type="button" data-slug="${ph.slug}">
-        <img src="assets/photos/${ph.slug}.jpg" alt="${ph.label}" loading="lazy">
+        <picture>
+          <source srcset="assets/photos/${ph.slug}-thumb.webp" type="image/webp">
+          <img src="assets/photos/${ph.slug}.jpg" alt="${ph.label}" width="${w}" height="${h}" loading="lazy" decoding="async">
+        </picture>
         <span>${ph.label}</span>
-      </button>`).join("");
+      </button>`;
+    }).join("");
 
     $$(".prov-item", strip).forEach(btn => {
       btn.addEventListener("click", () => openSource(btn.dataset.slug));
@@ -435,8 +452,14 @@
 
   function openSource(slug) {
     const ph = photos.find(x => x.slug === slug) || photos[0];
-    $("#sourceImg").src = `assets/photos/${ph.slug}.jpg`;
-    $("#sourceImg").alt = ph.label;
+    const img = $("#sourceImg");
+    /* 先取 1600w WebP，个别环境不支持时退回原 JPEG */
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = `assets/photos/${ph.slug}.jpg`;
+    };
+    img.src = `assets/photos/${ph.slug}.webp`;
+    img.alt = ph.label;
     $("#sourceKicker").textContent = "田野影像 · 2026.07";
     $("#sourceTitle").textContent = ph.label;
     $("#sourceText").textContent = ph.note;
