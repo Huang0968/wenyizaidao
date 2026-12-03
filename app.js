@@ -257,36 +257,46 @@
       .join("");
   }
 
-  function toteMarkup(p) {
-    const body = "M150 150 L410 150 L436 432 Q280 450 124 432 Z";
+  /* 四个载体共用同一套绘制语言：版型路径 + 满铺纹样 + 缝线关系 + 吊牌。
+     全局 defs 里已有 productShade（底色）、productPattern（当前纹样）、
+     weaveTex（织纹）、softShadow（投影），这里只画版型。 */
+  function tag(x, y, p, line2, w = 50) {
     return `
-      <defs><clipPath id="clipBody"><path d="${body}"></path></clipPath></defs>
-      <path d="M168 152 C168 82 392 82 392 152" fill="none" stroke="${p.groundDeep}" stroke-width="14"></path>
-      <path d="M168 152 C168 82 392 82 392 152" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.9" stroke-dasharray="7 5"></path>
-      <path d="M168 152 C168 82 392 82 392 152" fill="none" stroke="rgba(0,0,0,0.16)" stroke-width="1" transform="translate(0 6)"></path>
-      <path d="${body}" fill="url(#productShade)"></path>
-      <g clip-path="url(#clipBody)">
-        <rect x="142" y="298" width="276" height="150" fill="url(#productPattern)"></rect>
-        <rect x="150" y="170" width="260" height="9" fill="${p.motif}" opacity="0.72"></rect>
-        <rect x="110" y="140" width="330" height="320" fill="url(#weaveTex)"></rect>
-      </g>
-      <path d="M142 297 H418" fill="none" stroke="${p.seam}" stroke-width="2.4" opacity="0.55"></path>
-      <path d="M142 424 H418" fill="none" stroke="${p.seam}" stroke-width="1.8" opacity="0.4"></path>
-      <path d="${body}" fill="none" stroke="${p.seam}" stroke-width="1.7"></path>
-      <path d="M268 150 L262 442" fill="none" stroke="${p.seam}" stroke-width="1" opacity="0.45"></path>
-      <path d="M158 166 L402 166" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1" stroke-dasharray="8 6"></path>
-      <path d="M132 424 Q280 442 428 424" fill="none" stroke="${p.seam}" stroke-width="1" stroke-dasharray="5 6" opacity="0.6"></path>
-      <g transform="translate(392 398) rotate(-4)">
-        <rect x="-27" y="-13" width="54" height="26" rx="1" fill="#efe7d6" opacity="0.95"></rect>
-        <rect x="-27" y="-13" width="7" height="26" fill="${p.groundDeep}"></rect>
-        <text x="-16" y="-2" font-family="Microsoft YaHei, sans-serif" font-size="4.4" letter-spacing="0.2" fill="#5a4a3a">白裤瑶粘膏染</text>
-        <text x="-16" y="6" font-family="Microsoft YaHei, sans-serif" font-size="3.8" letter-spacing="0.2" fill="#8b7a66">南丹里湖 · ${p.short}</text>
-      </g>
-    `;
+      <g transform="translate(${x} ${y}) rotate(-4)">
+        <rect x="${-w / 2}" y="-11.5" width="${w}" height="23" rx="1" fill="#efe7d6" opacity="0.95"></rect>
+        <rect x="${-w / 2}" y="-11.5" width="6" height="23" fill="${p.groundDeep}"></rect>
+        <text x="${-w / 2 + 9}" y="-1.6" font-family="Microsoft YaHei, sans-serif" font-size="4" letter-spacing="0.2" fill="#5a4a3a">白裤瑶粘膏染</text>
+        <text x="${-w / 2 + 9}" y="5.6" font-family="Microsoft YaHei, sans-serif" font-size="3.5" letter-spacing="0.2" fill="#8b7a66">${line2}</text>
+      </g>`;
   }
 
+  /* 托特包：上宽下收的袋型，圆角底 + 底襠，双层布提手，纹样从袋口压线下满铺到袋底。 */
+  function toteMarkup(p) {
+    const body = "M128 152 H432 L408 414 Q408 432 392 432 Q280 446 168 432 Q152 432 152 414 Z";
+    return `
+      <g>
+        <path d="M186 152 C186 62 374 62 374 152" fill="none" stroke="${p.groundDeep}" stroke-width="15" stroke-linecap="round"></path>
+        <path d="M186 152 C186 62 374 62 374 152" fill="none" stroke="${p.ground}" stroke-width="9" stroke-linecap="round"></path>
+        <path d="M186 74 C230 56 330 56 374 74" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.1" stroke-dasharray="6 5"></path>
+        <path d="${body}" fill="url(#productShade)"></path>
+        <clipPath id="clipProduct"><path d="${body}"></path></clipPath>
+        <g clip-path="url(#clipProduct)">
+          <rect x="152" y="176" width="256" height="234" fill="url(#productPattern)"></rect>
+          <rect x="120" y="152" width="320" height="22" fill="rgba(0,0,0,0.24)"></rect>
+          <rect x="110" y="120" width="340" height="330" fill="url(#weaveTex)"></rect>
+          <rect x="150" y="404" width="264" height="42" fill="rgba(0,0,0,0.15)"></rect>
+        </g>
+        <path d="M128 175 H432" fill="none" stroke="${p.seam}" stroke-width="2" opacity="0.8"></path>
+        <path d="M128 182 H432" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="0.9" stroke-dasharray="6 5"></path>
+        <path d="M152 404 Q280 416 408 404" fill="none" stroke="${p.seam}" stroke-width="2" opacity="0.85"></path>
+        <path d="M152 398 Q280 410 408 398" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.9" stroke-dasharray="7 6"></path>
+        <path d="${body}" fill="none" stroke="${p.seam}" stroke-width="1.7"></path>
+        ${tag(372, 382, p, `棉织带 · ${p.short}`)}
+      </g>`;
+  }
+
+  /* 丝巾：真丝方巾不做流苏，走手工卷边——四边向内折 0.5cm 暗缝，针脚密而短。 */
   function scarfMarkup(p) {
-    /* 真丝方巾不做流苏，走手工卷边：四边向内折 0.5cm 暗缝，针脚密而短。 */
     const stitches = [];
     for (let i = 0; i < 24; i += 1) {
       const x = 134 + i * 12.4;
@@ -309,64 +319,66 @@
         <path d="${stitches.join(" ")}" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.6"></path>
         <path d="M150 82 C188 176 188 296 150 390" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.6"></path>
         <path d="M410 82 C372 176 372 296 410 390" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.6"></path>
-        <g transform="translate(392 356) rotate(-4)">
-          <rect x="-24" y="-11" width="48" height="22" rx="1" fill="#efe7d6" opacity="0.95"></rect>
-          <rect x="-24" y="-11" width="6" height="22" fill="${p.groundDeep}"></rect>
-          <text x="-15" y="-1.4" font-family="Microsoft YaHei, sans-serif" font-size="4" letter-spacing="0.2" fill="#5a4a3a">白裤瑶粘膏染</text>
-          <text x="-15" y="5.6" font-family="Microsoft YaHei, sans-serif" font-size="3.5" letter-spacing="0.2" fill="#8b7a66">6A桑蚕丝 · ${p.short}</text>
-        </g>
-      </g>
-    `;
+        ${tag(392, 356, p, `6A 桑蚕丝 · ${p.short}`, 48)}
+      </g>`;
   }
 
+  /* 围裙：胸兜 + A 字裙身，颈带与两侧系带外露一小段，纹样满铺，贴袋压在纹样上。 */
   function apronMarkup(p) {
-    const body = "M226 112 H334 L352 286 H394 L426 438 Q280 462 134 438 L166 286 H208 Z";
+    const body = "M236 104 H324 L332 238 H392 L424 420 Q426 436 408 437 Q280 452 152 437 Q134 436 136 420 L168 238 H228 Z";
     return `
-      <path d="M226 78 C226 58 246 58 246 78 L246 114" fill="none" stroke="${p.handle}" stroke-width="6.5" stroke-linecap="round"></path>
-      <path d="M334 78 C334 58 314 58 314 78 L314 114" fill="none" stroke="${p.handle}" stroke-width="6.5" stroke-linecap="round"></path>
-      <path d="${body}" fill="url(#productShade)"></path>
-      <defs><clipPath id="clipApron"><path d="${body}"></path></clipPath></defs>
-      <g clip-path="url(#clipApron)">
-        <rect x="130" y="366" width="300" height="82" fill="url(#productPattern)"></rect>
-        <rect x="250" y="150" width="60" height="108" fill="url(#productPattern)"></rect>
-      </g>
-      <path d="${body}" fill="url(#weaveTex)"></path>
-      <path d="${body}" fill="none" stroke="${p.seam}" stroke-width="1.7"></path>
-      <path d="M232 118 H328" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="0.9" stroke-dasharray="7 5"></path>
-      <path d="M208 286 H352" fill="none" stroke="${p.seam}" stroke-width="1.4" stroke-dasharray="4 6"></path>
-      <path d="M206 326 H354 V400 Q280 414 206 400 Z" fill="none" stroke="${p.seam}" stroke-width="1.3"></path>
-      <path d="M206 332 H354" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.8" stroke-dasharray="6 5"></path>
-      <g transform="translate(404 424) rotate(-4)">
-        <rect x="-25" y="-11.5" width="50" height="23" rx="1" fill="#efe7d6" opacity="0.95"></rect>
-        <rect x="-25" y="-11.5" width="6" height="23" fill="${p.groundDeep}"></rect>
-        <text x="-16" y="-1.8" font-family="Microsoft YaHei, sans-serif" font-size="4.1" letter-spacing="0.2" fill="#5a4a3a">白裤瑶粘膏染</text>
-        <text x="-16" y="5.6" font-family="Microsoft YaHei, sans-serif" font-size="3.6" letter-spacing="0.2" fill="#8b7a66">棉麻 · ${p.short}</text>
-      </g>
-    `;
+      <g>
+        <path d="M244 104 C244 60 316 60 316 104" fill="none" stroke="${p.handle}" stroke-width="7" stroke-linecap="round"></path>
+        <path d="M244 104 C244 60 316 60 316 104" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2.2" stroke-linecap="round"></path>
+        <path d="M168 238 C156 256 148 280 146 308" fill="none" stroke="${p.handle}" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M392 238 C404 256 412 280 414 308" fill="none" stroke="${p.handle}" stroke-width="5" stroke-linecap="round"></path>
+        <path d="${body}" fill="url(#productShade)"></path>
+        <clipPath id="clipProduct"><path d="${body}"></path></clipPath>
+        <g clip-path="url(#clipProduct)">
+          <rect x="150" y="112" width="260" height="326" fill="url(#productPattern)"></rect>
+          <rect x="110" y="90" width="340" height="380" fill="url(#weaveTex)"></rect>
+          <rect x="130" y="404" width="300" height="50" fill="rgba(0,0,0,0.14)"></rect>
+        </g>
+        <path d="M168 238 H392" fill="none" stroke="${p.seam}" stroke-width="2.2" opacity="0.85"></path>
+        <path d="M168 244 H392" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9" stroke-dasharray="6 5"></path>
+        <path d="M212 316 H348 V392 Q280 408 212 392 Z" fill="${p.groundDeep}" opacity="0.96" stroke="${p.seam}" stroke-width="1.5"></path>
+        <path d="M212 322 H348" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.9" stroke-dasharray="6 5"></path>
+        <path d="M218 324 V386" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"></path>
+        <path d="M342 324 V386" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"></path>
+        <path d="M236 104 V238" fill="none" stroke="${p.seam}" stroke-width="1" opacity="0.3"></path>
+        <path d="M324 104 V238" fill="none" stroke="${p.seam}" stroke-width="1" opacity="0.3"></path>
+        <path d="M152 431 Q280 446 408 431" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.9" stroke-dasharray="7 6"></path>
+        <path d="${body}" fill="none" stroke="${p.seam}" stroke-width="1.7"></path>
+        ${tag(382, 396, p, `棉麻 · ${p.short}`, 46)}
+      </g>`;
   }
 
+  /* 短衫：标准 T 型版型，满印到袖口，只在罗纹领、下摆与袖口压边处留白。 */
   function teeMarkup(p) {
-    const body = "M198 112 L250 86 Q280 106 310 86 L362 112 L412 168 L368 202 L350 176 L350 430 Q280 448 210 430 L210 176 L192 202 L148 168 Z";
+    const body = "M250 112 L310 112 L370 128 L424 200 L376 236 L360 208 L360 404 Q280 422 200 404 L200 208 L184 236 L136 200 L190 128 Z";
     return `
-      <path d="${body}" fill="url(#productShade)"></path>
-      <defs><clipPath id="clipTee"><path d="${body}"></path></clipPath></defs>
-      <g clip-path="url(#clipTee)">
-        <rect x="230" y="184" width="100" height="112" fill="url(#productPattern)"></rect>
-      </g>
-      <path d="${body}" fill="url(#weaveTex)"></path>
-      <path d="${body}" fill="none" stroke="${p.seam}" stroke-width="1.5"></path>
-      <path d="M250 86 Q280 116 310 86" fill="none" stroke="${p.seam}" stroke-width="5" stroke-linecap="round"></path>
-      <path d="M250 86 Q280 116 310 86" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.1" stroke-linecap="round"></path>
-      <path d="M192 202 L210 176 L210 430" fill="none" stroke="${p.seam}" stroke-width="1" opacity="0.8"></path>
-      <path d="M368 202 L350 176 L350 430" fill="none" stroke="${p.seam}" stroke-width="1" opacity="0.8"></path>
-      <path d="M212 424 Q280 440 348 424" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-dasharray="6 5"></path>
-      <g transform="translate(336 396) rotate(-4)">
-        <rect x="-24" y="-11" width="48" height="22" rx="1" fill="#efe7d6" opacity="0.95"></rect>
-        <rect x="-24" y="-11" width="6" height="22" fill="${p.groundDeep}"></rect>
-        <text x="-15" y="-1.4" font-family="Microsoft YaHei, sans-serif" font-size="4" letter-spacing="0.2" fill="#5a4a3a">白裤瑶粘膏染</text>
-        <text x="-15" y="5.6" font-family="Microsoft YaHei, sans-serif" font-size="3.5" letter-spacing="0.2" fill="#8b7a66">棉针织 · ${p.short}</text>
-      </g>
-    `;
+      <g>
+        <path d="${body}" fill="url(#productShade)"></path>
+        <clipPath id="clipProduct"><path d="${body}"></path></clipPath>
+        <g clip-path="url(#clipProduct)">
+          <rect x="150" y="118" width="260" height="300" fill="url(#productPattern)"></rect>
+          <rect x="120" y="90" width="320" height="360" fill="url(#weaveTex)"></rect>
+          <rect x="120" y="392" width="320" height="40" fill="rgba(0,0,0,0.16)"></rect>
+          <rect x="120" y="90" width="320" height="42" fill="rgba(0,0,0,0.10)"></rect>
+        </g>
+        <path d="M250 112 Q280 136 310 112" fill="none" stroke="${p.groundDeep}" stroke-width="10" stroke-linecap="round"></path>
+        <path d="M250 112 Q280 136 310 112" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.6" stroke-linecap="round"></path>
+        <path d="M190 128 L250 112" fill="none" stroke="${p.seam}" stroke-width="1.2" opacity="0.55"></path>
+        <path d="M370 128 L310 112" fill="none" stroke="${p.seam}" stroke-width="1.2" opacity="0.55"></path>
+        <path d="M136 200 L184 236" fill="none" stroke="${p.seam}" stroke-width="1.4" opacity="0.7"></path>
+        <path d="M424 200 L376 236" fill="none" stroke="${p.seam}" stroke-width="1.4" opacity="0.7"></path>
+        <path d="M146 206 L192 240" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.9" stroke-dasharray="4 4"></path>
+        <path d="M414 206 L368 240" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.9" stroke-dasharray="4 4"></path>
+        <path d="M200 392 H360" fill="none" stroke="${p.seam}" stroke-width="2" opacity="0.75"></path>
+        <path d="M200 398 H360" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.9" stroke-dasharray="7 6"></path>
+        <path d="${body}" fill="none" stroke="${p.seam}" stroke-width="1.6"></path>
+        ${tag(352, 372, p, `棉针织 · ${p.short}`, 46)}
+      </g>`;
   }
 
   /* 成本不是拍出来的：面料 + 染制 + 工时 + 辅料 + 打样摊销，再乘 1.9 倍率。 */
